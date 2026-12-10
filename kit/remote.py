@@ -124,9 +124,16 @@ def remote_doctor(rm, vs, preset):
 def start(rm, vs, preset):
     tag = time.strftime("%Y%m%d-%H%M%S")
     log = f"runs/remote-{tag}.log"
-    cmd = (f"mkdir -p runs && nohup env {env_prefix()} ./bench run --vs {shlex.quote(vs)} --preset {shlex.quote(preset)} "
+    # `mkdir ...;` must stay a separate command: in `a && b &` the shell backgrounds the whole
+    # list, whose subshell keeps this SSH session's output open (start would block for the run)
+    # and the pid file would be written before runs/ exists.
+    cmd = (f"mkdir -p runs; nohup env {env_prefix()} ./bench run --vs {shlex.quote(vs)} --preset {shlex.quote(preset)} "
            f"> {log} 2>&1 < /dev/null & echo $! > runs/remote-current.pid; echo {log} > runs/remote-current.log; echo started")
-    rm.sh(cmd)
+    rm.sh(cmd, timeout=60)
+    alive = rm.sh("kill -0 $(cat runs/remote-current.pid) 2>/dev/null && echo yes || echo no", check=False).stdout.strip()
+    if alive != "yes":
+        tail = rm.sh(f"tail -20 {log} 2>/dev/null", check=False).stdout
+        raise SystemExit(f"bench: the run did not start on {rm.host}:\n{tail}")
     say(f"started on {rm.host} (log ~/{rm.dir}/{log}); it keeps running if this connection drops: "
         f"`./bench remote {rm.host} --attach` to follow it again")
 
