@@ -1,0 +1,24 @@
+<!-- ClickHouse settings for the benchmark (mounted into users.d).
+     - default user without a password: the container publishes no ports, so only the kit's
+       own network reaches it.
+     - async_insert + wait_for_async_insert: ClickHouse's recommended mode for many small,
+       concurrent inserts (https://clickhouse.com/docs/optimize/asynchronous-inserts). The
+       server batches them into parts; the client is acknowledged once the data is written,
+       the same durability point as the other engines. Without it, 32 writers at 50k rows/s
+       produce "too many parts" errors that would understate ClickHouse. -->
+<clickhouse>
+  <users>
+    <default>
+      <password></password>
+      <networks><ip>::/0</ip></networks>
+      <profile>default</profile>
+      <quota>default</quota>
+    </default>
+  </users>
+  <profiles>
+    <default>
+      <async_insert>1</async_insert>
+      <wait_for_async_insert>1</wait_for_async_insert>
+    </default>
+  </profiles>
+</clickhouse>

@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# ffwd-quiver-bench entry point: see kit/bench.py (or `./bench --help`).
+exec python3 "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/kit/bench.py" "$@"

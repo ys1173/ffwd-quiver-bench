@@ -1,0 +1,91 @@
+# ffwd-quiver-bench: every engine on LOCAL disk under kit/.data, the same CPU / memory caps
+# for all (ENGINE_CPUS / ENGINE_MEM), no ports published on the host: the loader reaches the
+# engines over this project's own network. Run through `bench`, not directly.
+name: ffwd-quiver-bench
+
+x-engine: &engine
+  cpus: ${ENGINE_CPUS:-2}
+  mem_limit: ${ENGINE_MEM:-2g}
+  memswap_limit: ${ENGINE_MEM:-2g}     # == mem_limit: no swap; over the cap the engine is killed
+  restart: "no"
+
+services:
+  quiver:
+    profiles: ["quiver"]
+    image: ${QUIVER_IMAGE:?run through ./bench, which sets QUIVER_IMAGE from kit/images.json}
+    container_name: ffwd-bench-quiver
+    command: ["${QUIVER_MODE:-standalone}"]
+    working_dir: /app
+    environment:
+      QUERY_MEMORY_MB: ${QUIVER_QUERY_MEMORY_MB:-1024}
+      TMPDIR: /app/quiver-data/tmp
+    volumes:
+      - ./.data/quiver:/app/quiver-data
+    <<: *engine
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/healthz"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+
+  clickhouse:
+    profiles: ["clickhouse"]
+    image: clickhouse/clickhouse-server:26.10.3.7
+    container_name: ffwd-bench-clickhouse
+    environment:
+      CLICKHOUSE_SKIP_USER_SETUP: "1"
+    volumes:
+      - ./engines/clickhouse/config/users.xml:/etc/clickhouse-server/users.d/bench.xml:ro
+      - ./.data/clickhouse:/var/lib/clickhouse
+    ulimits:
+      nofile: { soft: 262144, hard: 262144 }
+    <<: *engine
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8123/ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+
+  elasticsearch:
+    profiles: ["elasticsearch"]
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.5.6
+    container_name: ffwd-bench-elasticsearch
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"           # no host ports: reachable only on this network
+      xpack.license.self_generated.type: basic  # the free licence; never a trial
+      # Disk watermarks as free space, not % of the disk: on a large, nearly full laptop disk the
+      # default 85/90/95% would stop Elasticsearch placing the index although many GB are free.
+      # (https://www.elastic.co/guide/en/elasticsearch/reference/current/modules-cluster.html#disk-based-shard-allocation)
+      cluster.routing.allocation.disk.watermark.low: 5gb
+      cluster.routing.allocation.disk.watermark.high: 3gb
+      cluster.routing.allocation.disk.watermark.flood_stage: 2gb
+      ingest.geoip.downloader.enabled: "false"
+      ES_JAVA_OPTS: -Xms${ES_HEAP:-1024m} -Xmx${ES_HEAP:-1024m}
+    volumes:
+      - ./.data/elasticsearch:/usr/share/elasticsearch/data
+    ulimits:
+      nofile: { soft: 65535, hard: 65535 }
+    <<: *engine
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS 'http://127.0.0.1:9200/_cluster/health?wait_for_status=green&timeout=2s' >/dev/null"]
+      interval: 3s
+      timeout: 5s
+      retries: 80
+
+  loader:
+    profiles: ["tools"]
+    # Pulled from the registry (kit/images.json); BENCH_BUILD_LOADER=1 builds it from ./loaders.
+    build: ./loaders
+    image: ${LOADER_IMAGE:-ffwd-quiver-bench-loader:local}
+    pull_policy: never              # ./bench pulls or builds it first
+    working_dir: /work
+    volumes:
+      - ./.data/work:/work          # data pools
+      - ../runs:/runs               # results (the kit's runs/ folder)
+    cpus: ${LOADER_CPUS:-2}
+    environment:
+      QUIVER_FLIGHT: http://quiver:50051
+      QUIVER_HTTP: http://quiver:8080
+      CH_URL: http://clickhouse:8123
+      ES_URL: http://elasticsearch:9200

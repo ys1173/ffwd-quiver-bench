@@ -1,0 +1,10 @@
+{
+  "quiver": {
+    "ref": "ghcr.io/ys1173/ffwd-quiver:2fdc7ee@sha256:6ab585c3fd83a5517345bcafeac2e5ddacb69a07c4140eaba2e957711f682373",
+    "version": "2fdc7ee"
+  },
+  "loader": {
+    "ref": "ghcr.io/ys1173/ffwd-quiver-bench-loader:0.1.0@sha256:fde6aa1a3ad66434fd8dc2d922e39b8a65d68df59a75c3b55da3f60f52b69d48",
+    "version": "0.1.0"
+  }
+}

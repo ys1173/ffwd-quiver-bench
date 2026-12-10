@@ -1,0 +1,32 @@
+{
+  "name": "quiver",
+  "title": "FFWD Quiver",
+  "verified": true,
+  "workloads": [
+    "logs",
+    "metrics"
+  ],
+  "service": "quiver",
+  "container": "ffwd-bench-quiver",
+  "data_dir": "quiver",
+  "licence": "core0",
+  "version_from": "QUIVER_IMAGE",
+  "logs": {
+    "target": "quiver",
+    "setup_args": []
+  },
+  "config_notes": [
+    "Standalone mode (QUIVER_MODE=standalone): one process, data on local disk like every other engine here, compaction on.",
+    "QUERY_MEMORY_MB=1024 (Quiver's default query memory pool).",
+    "Logs table: clustered by service, bloom filter on trace_id (qbench schema)."
+  ],
+  "storage_probe": {
+    "cmd": [
+      "curl",
+      "-fsS",
+      "http://127.0.0.1:8080/api/tables/logs/stats"
+    ],
+    "json_key": "bytes",
+    "what": "live Parquet files of the logs table (/api/tables/logs/stats)"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "elasticsearch",
+  "title": "Elasticsearch",
+  "verified": true,
+  "workloads": [
+    "logs"
+  ],
+  "service": "elasticsearch",
+  "container": "ffwd-bench-elasticsearch",
+  "data_dir": "elasticsearch",
+  "image": "docker.elastic.co/elasticsearch/elasticsearch:9.5.6",
+  "licence": "Elastic License 2.0 (free Basic licence; never a trial)",
+  "heap_fraction": 0.5,
+  "logs": {
+    "target": "elasticsearch",
+    "setup_args": []
+  },
+  "config_notes": [
+    "Single node, free Basic licence, index.mode logsdb, event time in @timestamp (date_nanos).",
+    "JVM heap = 50% of the memory cap (Elastic's guidance: https://www.elastic.co/guide/en/elasticsearch/reference/current/advanced-configuration.html#set-jvm-heap-size).",
+    "Ingest through the _bulk API, queries in ES|QL.",
+    "Disk watermarks set as free space (5gb / 3gb / 2gb) instead of percentages, so a large but nearly full disk does not block the index.",
+    "Bulk back-pressure (HTTP 429) is retried with exponential backoff, as Elastic's own clients do; acknowledgement time includes the retries."
+  ],
+  "storage_probe": {
+    "cmd": [
+      "curl",
+      "-fsS",
+      "http://127.0.0.1:9200/logs/_stats/store"
+    ],
+    "json_key": "_all.primaries.store.size_in_bytes",
+    "what": "Lucene store of the logs index (_stats, primaries; translog excluded)"
+  }
+}
