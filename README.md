@@ -1,51 +1,51 @@
-# FFWD Quiver: see the difference on your own hardware
+# Bench test FFWD Quiver against your telemetry database
 
-**FFWD Quiver** is a telemetry database built for the firehose: millions of log lines a
-second, dashboards that stay fast while the data is still arriving, and a fraction of the
-CPU and memory you budget for today.
+**FFWD Quiver** is a telemetry database built for the workloads that push the database you
+run today to its limits.
 
-Don't take our word for it. This kit lets your coding agent put FFWD Quiver side by side
-with the database you run today, on your own machine, in about 30 minutes, and hand you
-the report.
+<table>
+<tr>
+<td width="33%" valign="top">
 
-> *"I want to test my database against FFWD Quiver."* That one sentence to your agent is
-> all it takes.
+### High log volume
+
+Ingests logs at firehose rates on modest hardware, with every row acknowledged and stored,
+and far less CPU and memory per row. Absorb your peaks without adding nodes.
+
+</td>
+<td width="33%" valign="top">
+
+### High metric cardinality
+
+Millions of active series without the memory blow-up. Label every metric the way you need,
+and query it with PromQL through a Prometheus-compatible API.
+
+</td>
+<td width="33%" valign="top">
+
+### Fast queries
+
+Dashboards and searches stay fast, even while data is still streaming in. Columnar storage
+with bloom filters, on an Apache Arrow and DataFusion engine.
+
+</td>
+</tr>
+</table>
+
+One engine for logs and metrics, queried with SQL or PromQL, storing data in open Apache
+Parquet files.
 
 ---
 
-## Why FFWD Quiver
+## See it for yourself
 
-| | |
-|---|---|
-| **Built for high-volume ingest** | About a million log rows a second on just 2 CPU cores, with every row acknowledged and stored. |
-| **Lean on resources** | Less CPU and memory per row stored, so the same volume fits on smaller nodes, or the same nodes take far more. |
-| **Fast dashboards during ingest** | Queries keep their speed while data streams in: no waiting for the ingest peak to pass. |
-| **Compact, open storage** | Columnar Apache Parquet files with bloom filters for fast lookups, built on Apache Arrow and DataFusion. |
-| **Logs and metrics, SQL and PromQL** | One engine for both signals, queried with SQL or through a Prometheus-compatible query API. |
+Benchmarks on a vendor's website only go so far. This kit lets your coding agent put
+FFWD Quiver side by side with your own database, on your own machine or server, in about
+30 minutes, and hand you the report. Today it compares FFWD Quiver with the ClickHouse®
+database and Elasticsearch on log ingest and query performance.
 
-### What we measured
-
-FFWD Quiver against the ClickHouse® database and Elasticsearch, each held to the same
-2 CPU cores and 2 GiB of memory, using this kit's `quick` preset:
-
-| On the same 2-core, 2 GiB node | FFWD Quiver | ClickHouse | Elasticsearch |
-|---|---|---|---|
-| Log rows ingested per second (32 writers) | **1,009,000** | 487,000 | 45,000 |
-| CPU time per million rows | **1.9 core-s** | 4.3 core-s | 29.0 core-s |
-| Average memory while ingesting | **307 MiB** | 641 MiB | 1,447 MiB |
-| Write acknowledged in (median) | **144 ms** | 308 ms | 2,605 ms |
-| Dashboard queries while ingesting | **baseline** | 1.4–3.3× slower (5 queries) | 1.7–3.6× slower (4 queries compared) |
-| Disk used for the same data | **580 MiB** | not compared | 2.5 GiB |
-
-That's **2× the ingest of ClickHouse and 22× that of Elasticsearch**, at a fraction of the
-CPU. On a Linux server (AWS Graviton, c7g.2xlarge) FFWD Quiver led ClickHouse on every
-measure in the kit, ingesting 1.85× faster.
-
-<sub>FFWD Quiver 2fdc7ee, ClickHouse 26.10.3.7, Elasticsearch 9.5.6 (free Basic licence), each
-in its vendor-recommended configuration with data on local disk. Apple M4 Max under Docker
-Desktop, 10 December 2026, `quick` preset (4M-row bursts; 20,000 rows/s for 5 minutes with
-live queries). Synthetic logs from the kit's generator. Your numbers will differ, which is
-the point of running it yourself.</sub>
+> *"I want to test my database against FFWD Quiver."* That one sentence to your agent is
+> all it takes.
 
 ---
 
