@@ -1,7 +1,8 @@
 # Bench test FFWD Quiver against your telemetry database
 
-**FFWD Quiver** is a telemetry database built for the workloads that push the database you
-run today to its limits.
+**FFWD Quiver**, from core0, is a telemetry database designed for the workloads that push
+conventional databases to their limits. This kit runs it side by side with the database you
+use today, on your own hardware, so you can see how the two compare.
 
 <table>
 <tr>
@@ -9,43 +10,43 @@ run today to its limits.
 
 ### High log volume
 
-Ingests logs at firehose rates on modest hardware, with every row acknowledged and stored,
-and far less CPU and memory per row. Absorb your peaks without adding nodes.
+Designed to ingest logs at very high rates on modest hardware, with every row acknowledged
+and stored, and a small CPU and memory footprint per row.
 
 </td>
 <td width="33%" valign="top">
 
 ### High metric cardinality
 
-Millions of active series without the memory blow-up. Label every metric the way you need,
-and query it with PromQL through a Prometheus-compatible API.
+Designed to hold millions of active series without a matching growth in memory, queried
+with PromQL through a Prometheus-compatible API.
 
 </td>
 <td width="33%" valign="top">
 
 ### Fast queries
 
-Dashboards and searches stay fast, even while data is still streaming in. Columnar storage
+Built to keep dashboards and searches fast while data is still arriving: columnar storage
 with bloom filters, on an Apache Arrow and DataFusion engine.
 
 </td>
 </tr>
 </table>
 
-One engine for logs and metrics, queried with SQL or PromQL, storing data in open Apache
-Parquet files.
+One engine for logs, metrics and traces, queried with SQL or PromQL, with data stored in
+open Apache Parquet files.
 
 ---
 
-## See it for yourself
+## About this kit
 
-Benchmarks on a vendor's website only go so far. This kit lets your coding agent put
-FFWD Quiver side by side with your own database, on your own machine or server, in about
-30 minutes, and hand you the report. Today it compares FFWD Quiver with the ClickHouse®
-database and Elasticsearch on log ingest and query performance.
+Published benchmarks rarely reflect your hardware. This kit is an agent skill: a coding
+agent runs FFWD Quiver and your database through the same tests on a machine you choose, in
+about 30 minutes, and produces a one-page report. It currently compares FFWD Quiver with the
+ClickHouse® database and Elasticsearch on log ingest and query performance.
 
-> *"I want to test my database against FFWD Quiver."* That one sentence to your agent is
-> all it takes.
+> *"I want to test my database against FFWD Quiver."* That one sentence to the agent starts
+> it.
 
 ---
 
@@ -130,7 +131,7 @@ docker login ghcr.io -u <your GitHub user>
 
 ---
 
-## Fair by design
+## Method
 
 - **Vendor-recommended configurations**, listed in every report. No database is detuned.
 - **Free editions only**: ClickHouse server and Elasticsearch on its free Basic licence.
@@ -138,9 +139,10 @@ docker login ghcr.io -u <your GitHub user>
 - **Correctness gate** before any timing counts.
 - **Open method**: the load generator and queries are in [`kit/loaders`](kit/loaders); the
   scenarios are in [`kit/scenarios.py`](kit/scenarios.py).
-- **Transparent about scope**: FFWD chose these scenarios to show FFWD Quiver's strongest
-  workloads, and the report says so. Want to test something else? Add your own scenario
-  ([`REFERENCE.md`](REFERENCE.md), "Adding a scenario").
+- **Scope stated up front**: the scenarios focus on high-volume log ingest and live
+  queries, the workloads FFWD Quiver is designed for, and every report says so. Other
+  workloads can be added as your own scenarios ([`REFERENCE.md`](REFERENCE.md), "Adding a
+  scenario").
 
 [`REFERENCE.md`](REFERENCE.md) covers presets, configurations, settings, remote runs and how to
 add a scenario or a database. Images are pinned in [`kit/images.json`](kit/images.json); the
@@ -150,5 +152,5 @@ other databases come unmodified from their vendors' registries.
 
 <sub>FFWD and FFWD Quiver are trademarks of core0. ClickHouse is a registered trademark of
 ClickHouse, Inc. Elasticsearch is a trademark of Elasticsearch B.V., registered in the U.S.
-and in other countries. Core0 is not affiliated with or endorsed by ClickHouse, Inc. or
+and in other countries. This kit is not affiliated with or endorsed by ClickHouse, Inc. or
 Elasticsearch B.V.</sub>
