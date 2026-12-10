@@ -4,6 +4,12 @@
 conventional databases to their limits. This kit runs it side by side with the database you
 use today, on your own hardware, so you can see how the two compare.
 
+> [!IMPORTANT]
+> **Evaluation build, not for production.** The FFWD Quiver image in this kit runs in
+> **standalone mode** (a single process with data on local disk), for benchmarking only. It
+> is not suitable for production use. For a production version of FFWD Quiver, contact core0
+> at **[info@core0.io](mailto:info@core0.io)**.
+
 <table>
 <tr>
 <td width="33%" valign="top">
@@ -141,6 +147,14 @@ are public: no registry login needed.
 [`REFERENCE.md`](REFERENCE.md) covers presets, configurations, settings, remote runs and how to
 add a scenario or a database. Images are pinned in [`kit/images.json`](kit/images.json); the
 other databases come unmodified from their vendors' registries.
+
+---
+
+## Production use
+
+The kit's FFWD Quiver image is a standalone evaluation build, intended only for running
+these comparisons. For production deployments of FFWD Quiver, contact core0 at
+[info@core0.io](mailto:info@core0.io).
 
 ---
 
