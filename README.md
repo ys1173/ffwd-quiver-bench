@@ -53,17 +53,15 @@ the point of running it yourself.</sub>
 
 ```mermaid
 flowchart LR
-    you(["You: 'Test my database<br/>against FFWD Quiver'"]) --> agent["Your coding agent<br/>reads SKILL.md"]
-    agent --> bench["./bench run"]
-    subgraph machine["Your machine or Linux server, in Docker"]
+    ask(["You ask your agent:<br/>'Test my database<br/>against FFWD Quiver'"]) --> machine
+    subgraph machine["Your machine or Linux server (Docker)"]
         direction TB
-        loader["Load generator<br/>same data, same queries"] --> quiver[("FFWD Quiver")]
-        loader --> other[("Your database<br/>ClickHouse or Elasticsearch")]
+        loader["Load generator<br/>same data, same queries,<br/>same CPU and memory caps"] --> quiver[("FFWD Quiver")]
+        loader --> other[("Your database")]
     end
-    bench --> machine
-    machine --> gate{"Answer check:<br/>correct results?"}
-    gate -- yes --> report["One-page HTML report"]
-    gate -- no --> fail["Timings withheld<br/>for that database"]
+    machine --> gate{"Correct<br/>answers?"}
+    gate -- yes --> report["Side-by-side<br/>HTML report"]
+    gate -. no .-> fail["Timings<br/>withheld"]
 ```
 
 1. **Your agent asks which database** you want to compare, and checks your machine is ready.
