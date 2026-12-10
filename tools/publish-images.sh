@@ -35,7 +35,7 @@ for img in "$Q:$QUIVER_REV" "$L:$LOADER_TAG"; do
   # package is readable by the repo's collaborators.
   docker buildx imagetools create -t "$img" \
     --annotation "index:org.opencontainers.image.source=${SOURCE_URL:-https://github.com/ys1173/ffwd-quiver-bench}" \
-    --annotation "index:org.opencontainers.image.description=ffwd-quiver-bench image" \
+    --annotation "index:org.opencontainers.image.description=${img##*/}, part of ffwd-quiver-bench" \
     "$img-arm64" "$img-amd64"
 done
 digest(){ docker buildx imagetools inspect "$1" --format '{{json .Manifest}}' | python3 -c 'import json,sys; print(json.load(sys.stdin)["digest"])'; }

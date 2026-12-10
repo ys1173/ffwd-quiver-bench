@@ -1,10 +1,10 @@
 {
   "quiver": {
-    "ref": "ghcr.io/ys1173/ffwd-quiver:2fdc7ee@sha256:6ab585c3fd83a5517345bcafeac2e5ddacb69a07c4140eaba2e957711f682373",
+    "ref": "ghcr.io/ys1173/ffwd-quiver:2fdc7ee@sha256:719bc9897bdc7823b655442ef3ad198ee1ed92b07094c4f63b2b6fb6cbf6711d",
     "version": "2fdc7ee"
   },
   "loader": {
-    "ref": "ghcr.io/ys1173/ffwd-quiver-bench-loader:0.1.0@sha256:fde6aa1a3ad66434fd8dc2d922e39b8a65d68df59a75c3b55da3f60f52b69d48",
+    "ref": "ghcr.io/ys1173/ffwd-quiver-bench-loader:0.1.0@sha256:eef520d00f284f72ae6e3fe6d3095ee5b3afb529ef37ebf72ffc48e566064883",
     "version": "0.1.0"
   }
 }
