@@ -66,11 +66,10 @@ Then ask which run they want, with the total time for their engines (Quiver coun
 For Quiver against one database, `quick` takes about 30 minutes in all. Suggest `quick`.
 
 The first run pulls the FFWD Quiver and load-generator images from the GitHub Container
-Registry (ghcr.io), plus the other databases' official images: a few GB, once. If the doctor
-says the images are private, ask the user to log in once with
-`docker login ghcr.io -u <their GitHub user>` and a GitHub token with `read:packages`. They
-type the token themselves; never ask for it, see it or pass it on. For a remote machine, they
-log in on that machine.
+Registry (ghcr.io), plus the other databases' official images: a few GB, once. The images are
+public, so no login is needed. If the doctor still reports them as private (for example a
+private mirror), ask the user to log in with `docker login ghcr.io`; they type the token
+themselves; never ask for it, see it or pass it on.
 
 ## 4. Run
 

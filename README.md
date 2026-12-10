@@ -120,14 +120,8 @@ The report lands in `runs/<timestamp>-logs-<preset>/report.html`.
 - Internet access to ghcr.io, Docker Hub and docker.elastic.co (a few GB on the first run)
 
 No database installs, no compilers, no test data to prepare, no ports opened. A laptop works;
-a Linux server you own works too, run directly or from your laptop over SSH.
-
-While the images are private, log in once (you type a GitHub token with `read:packages`;
-Docker stores it, the kit never sees it):
-
-```bash
-docker login ghcr.io -u <your GitHub user>
-```
+a Linux server you own works too, run directly or from your laptop over SSH. The images
+are public: no registry login needed.
 
 ---
 
